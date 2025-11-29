@@ -27,7 +27,7 @@ class MyCard extends StatelessWidget {
               '\$${item.balance.toString()}',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 24,
+                fontSize: 42,
                 fontWeight: FontWeight.bold,
               ),
             ),
