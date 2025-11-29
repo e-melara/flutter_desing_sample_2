@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import 'package:wallet_app_ui/pages/header.dart';
 import 'package:wallet_app_ui/widgets/my_card.dart';
@@ -20,6 +21,8 @@ class _HomePageState extends State<HomePage> {
     Mcard(9876.30, 1234, 12, 2023, Colors.orange[400]!),
   ];
 
+  final _controller = PageController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,12 +35,19 @@ class _HomePageState extends State<HomePage> {
             SizedBox(
               height: 200,
               child: PageView.builder(
+                controller: _controller,
                 scrollDirection: Axis.horizontal,
                 itemCount: cards.length,
                 itemBuilder: (context, index) {
                   return MyCard(item: cards[index]);
                 },
               ),
+            ),
+            SizedBox(height: 25),
+            SmoothPageIndicator(
+              controller: _controller,
+              count: cards.length,
+              effect: ExpandingDotsEffect(activeDotColor: Colors.grey.shade800),
             ),
           ],
         ),
