@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wallet_app_ui/models/mcard.dart';
+import 'package:wallet_app_ui/models/m_card.dart';
 
 class MyCard extends StatelessWidget {
   final Mcard item;
