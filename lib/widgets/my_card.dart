@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:wallet_app_ui/models/mcard.dart';
 
 class MyCard extends StatelessWidget {
-  const MyCard({super.key});
+  final Mcard item;
+
+  const MyCard({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +14,7 @@ class MyCard extends StatelessWidget {
         width: 300,
         padding: EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.deepPurple[300],
+          color: item.color,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -21,7 +24,7 @@ class MyCard extends StatelessWidget {
             Text('Balance', style: TextStyle(color: Colors.white)),
             SizedBox(height: 10),
             Text(
-              '\$5,250.20',
+              '\$${item.balance.toString()}',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 24,
@@ -32,8 +35,14 @@ class MyCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('****** 3456', style: TextStyle(color: Colors.white)),
-                Text('10/24', style: TextStyle(color: Colors.white)),
+                Text(
+                  '****** ${item.cardNumber}',
+                  style: TextStyle(color: Colors.white),
+                ),
+                Text(
+                  '${item.expiryMonth.toString()}/${item.expiryYear.toString()}',
+                  style: TextStyle(color: Colors.white),
+                ),
               ],
             ),
           ],
